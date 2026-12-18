@@ -18,11 +18,12 @@
           </button>
           <div class="Contact__info-title">Szanowni klienci</div>
           <div class="Contact__info-description">
-            Ze względu na mobilny charakter naszej pracy (pomiary i montaże), w
-            godzinach otwarcia biura możemy przebywać poza firmą. Aby
-            zagwarantować, że będziemy na miejscu i w pełni dyspozycyjni,
-            prosimy o wcześniejsze telefoniczne potwierdzenie wizyty lub
-            umówienie się na konkretną godzinę.
+            Zapraszamy do salonu w&nbsp;godzinach otwarcia – nie trzeba się
+            wcześniej umawiać. Na pomiary i&nbsp;montaże jeździmy
+            w&nbsp;terminach dogodnych dla Państwa, dlatego zdarza się, że
+            w&nbsp;godzinach otwarcia nie ma nas w&nbsp;salonie. Jeśli chcą Państwo mieć
+            pewność, że zastaną nas na miejscu, prosimy o&nbsp;telefon przed
+            przyjazdem.
           </div>
           <button
             type="button"
