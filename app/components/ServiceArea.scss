@@ -1,0 +1,121 @@
+@use '@/assets/stylesheets/main-variables' as *;
+@use '@/assets/stylesheets/mixins' as *;
+
+.ServiceArea {
+  &__main-container {
+    padding: 40px 16px 60px;
+
+    @include for-tablet {
+      padding: 60px 16px 80px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1408px;
+    margin: 0 auto;
+
+    @include for-tablet-landscape-up {
+      flex-direction: row;
+      align-items: center;
+      gap: 48px;
+    }
+  }
+
+  &__content {
+    @include for-tablet-landscape-up {
+      flex: 1 1 0;
+    }
+  }
+
+  &__title {
+    @include text(clamp(32px, 4vw, 56px), left, $black-400, 700);
+    line-height: 1.08;
+    margin: 0 0 20px;
+  }
+
+  &__description {
+    @include text(17px, left, $black-300, $weight-medium);
+    line-height: 1.4;
+    margin: 0;
+
+    @include for-tablet {
+      @include text(20px, left, $black-300, $weight-medium);
+    }
+  }
+
+  &__map {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    font-family: $font-main;
+
+    @include for-tablet-landscape-up {
+      flex: 0 1 700px;
+      min-width: 0;
+    }
+  }
+
+  &__gmina {
+    fill: $color-white;
+    stroke: $grey-400;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    fill-rule: evenodd;
+  }
+
+  &__gmina--city {
+    stroke: $yellow-600;
+    stroke-width: 2.5;
+  }
+
+  &__label {
+    fill: $black-300;
+    stroke: $color-white;
+    stroke-width: 3;
+    paint-order: stroke;
+    font-size: 14px;
+    font-weight: 500;
+    text-anchor: middle;
+    dominant-baseline: middle;
+
+    @include for-phone-only {
+      font-size: 26px;
+      stroke-width: 5;
+    }
+  }
+
+  &__label--city {
+    fill: $black-400;
+    font-size: 20px;
+    font-weight: 700;
+
+    @include for-phone-only {
+      font-size: 34px;
+    }
+  }
+
+  &__pin {
+    fill: $yellow-500;
+    stroke: $black-400;
+    stroke-width: 1.5;
+    fill-rule: evenodd;
+  }
+
+  &__pin-card {
+    fill: $yellow-cos;
+    stroke: $color-border;
+  }
+
+  &__pin-name {
+    fill: $black-400;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+}

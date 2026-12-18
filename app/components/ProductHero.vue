@@ -2,6 +2,26 @@
   <section class="ProductHero__main-container">
     <div class="ProductHero__inner">
       <div class="ProductHero__content">
+        <nav class="ProductHero__breadcrumbs" aria-label="Ścieżka nawigacji">
+          <ol class="ProductHero__breadcrumbs-list">
+            <li
+              v-for="item in breadcrumbs"
+              :key="item.to"
+              class="ProductHero__breadcrumbs-item"
+            >
+              <span v-if="item.current" aria-current="page">
+                {{ item.label }}
+              </span>
+              <NuxtLink
+                v-else
+                :to="item.to"
+                class="ProductHero__breadcrumbs-link"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </li>
+          </ol>
+        </nav>
         <h1 class="ProductHero__title">
           <span
             v-for="(line, index) in titleLines"
@@ -10,6 +30,7 @@
           >
             {{ line }}
           </span>
+          <span class="ProductHero__title-suffix"> na wymiar w Poznaniu </span>
         </h1>
         <p
           v-for="(paragraph, index) in description"
@@ -63,6 +84,13 @@ const props = defineProps<{
   secondaryLabel: string;
   realizationsId: string;
 }>();
+
+const breadcrumbs = useBreadcrumbItems({
+  overrides: [
+    { label: 'Strona główna' },
+    { label: props.titleLines.join(' ') },
+  ],
+});
 
 const scrollToRealizations = () => {
   document.getElementById(props.realizationsId)?.scrollIntoView({

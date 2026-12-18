@@ -42,6 +42,8 @@ export default defineNuxtConfig({
     '/api/**': { prerender: false, cache: false },
     '/': { prerender: false },
     '/kontakt': { prerender: false },
+    // Serwer musi widzieć ?type=, żeby od razu wyrenderować przefiltrowaną listę
+    '/realizacje': { prerender: false },
     // Twoje główne reguły renderowania
     '/**': { prerender: true },
 

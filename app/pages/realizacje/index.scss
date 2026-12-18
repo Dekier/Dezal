@@ -55,39 +55,153 @@
     }
   }
 
-  &__filters-container {
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
     max-width: 1440px;
     width: 100%;
-    text-align: center;
-    margin: 40px auto 40px;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding: 0 24px;
+    margin: 24px auto 0;
+    padding: 12px 24px;
+    background: $color-white;
+
+    // Na telefonie pasek ma 3 linie i zasłaniałby zdjęcia, więc przykleja się dopiero od tabletu.
+    // Nagłówek jest fixed i ma 76px – pasek staje tuż pod nim.
     @include for-tablet {
-      margin: 90px auto 90px;
+      position: sticky;
+      top: 76px;
+      z-index: 10;
+      margin-top: 48px;
     }
   }
 
-  &__filter {
-    padding: 12px 16px;
-    cursor: pointer;
+  &__select {
+    position: relative;
+    flex: 1 1 140px;
+
+    @include for-tablet {
+      flex: 0 0 auto;
+    }
+  }
+
+  &__select-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 12px 16px;
+    border: 1px solid $grey-400;
     border-radius: 8px;
-    border: unset;
-    background-color: transparent;
-    @include text(16px, center, $black-400, 500);
-    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
-    &:hover {
+    background: $color-white;
+    cursor: pointer;
+    list-style: none;
+    @include text(16px, left, $black-300, $weight-medium);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $black-400;
+      outline-offset: 2px;
+    }
+  }
+
+  &__select--active &__select-button {
+    border: 1.5px solid $yellow-600;
+    background: $yellow-100;
+  }
+
+  &__select-value {
+    @include text(16px, left, $black-400, $weight-bold);
+    white-space: nowrap;
+  }
+
+  &__select-arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    fill: none;
+    stroke: $black-400;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms;
+  }
+
+  &__select[open] &__select-arrow {
+    transform: rotate(180deg);
+  }
+
+  &__select-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    width: max-content;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 8px 0;
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    background: $color-white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    list-style: none;
+  }
+
+  &__select-option {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 16px;
+    text-decoration: none;
+    @include text(15px, left, $black-400, $weight-medium);
+
+    &:hover,
+    &:focus-visible {
       background: $grey-200;
     }
   }
 
-  &__filter--active {
-    background: $grey-300;
+  &__select-option--active {
+    background: $yellow-100;
+    font-weight: $weight-bold;
+  }
+
+  &__select-option--empty {
+    color: $black-100;
+
     &:hover {
-      cursor: default;
-      background: $grey-300;
+      background: none;
     }
+  }
+
+  &__select-count {
+    @include text(14px, right, $black-200, $weight-medium);
+  }
+
+  &__summary {
+    flex: 1 1 100%;
+    margin: 0;
+    @include text(16px, left, $black-400, $weight-medium);
+
+    @include for-tablet {
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+  }
+
+  &__clear {
+    margin-left: 12px;
+    color: $black-300;
+  }
+
+  &__empty {
+    max-width: 1440px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    @include text(16px, left, $black-300, $weight-medium);
   }
 
   &__projects {
@@ -126,5 +240,29 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+
+  &__zoom {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: $color-white;
+    max-width: calc(100% - 32px);
+    pointer-events: none;
+    @include text(14px, left, $black-400, $weight-bold);
+  }
+
+  &__zoom-label {
+    display: none;
+  }
+
+  &__project:hover &__zoom-caption {
+    display: none;
+  }
+
+  &__project:hover &__zoom-label {
+    display: inline;
   }
 }

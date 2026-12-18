@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/zaluzje/dezal-poznan-zaluzja-drewniana-1.webp"
       image-alt="Żaluzje drewniane – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=zaluzje-drewniane"
       title="Przykładowe realizacje"
       description="Zobacz żaluzje drewniane w gotowych realizacjach."
       image-alt-prefix="Żaluzje drewniane"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz żaluzje drewniane', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać żaluzje drewniane do Twoich okien i wnętrza."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać żaluzje drewniane do Twoich okien i wnętrza."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="żaluzje drewniane" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -50,7 +52,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Żaluzje drewniane) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o żaluzje drewniane');
 
 const faqData = ref([
   {
@@ -85,10 +87,26 @@ const faqData = ref([
 
 // Obrazki na dole strony
 const bottomImages = ref([
-  { id: 1, url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-2.webp' },
-  { id: 2, url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-1.webp' },
-  { id: 3, url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-4.webp' },
-  { id: 3, url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-6.webp' },
+  {
+    id: 1,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-2.webp',
+    alt: 'Żaluzje drewniane w gabinecie kosmetycznym',
+  },
+  {
+    id: 2,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-1.webp',
+    alt: 'Ciemne żaluzje drewniane w salonie',
+  },
+  {
+    id: 3,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-4.webp',
+    alt: 'Żaluzje drewniane w kuchni',
+  },
+  {
+    id: 3,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-drewniana-6.webp',
+    alt: 'Żaluzja drewniana w łazience',
+  },
 ]);
 
 // Dane do boksów "Zobacz również"
@@ -117,9 +135,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // Dokładnie 155 znaków. Zawiera frazy: drewniane, bambusowe, na wymiar, Poznań, darmowy pomiar i lamele 25/50mm.
+      // 148 znaków. Zawiera frazy: drewniane, bambusowe, na wymiar, Poznań, konsultacja w salonie i lamele 25/50mm.
       content:
-        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, darmowy pomiar u klienta oraz fachowy montaż. Sprawdź cennik!',
+        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, doradztwo w salonie oraz fachowy montaż. Sprawdź cennik!',
     },
     {
       property: 'og:title',
@@ -128,7 +146,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, darmowy pomiar u klienta oraz fachowy montaż. Sprawdź cennik!',
+        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, doradztwo w salonie oraz fachowy montaż. Sprawdź cennik!',
     },
     {
       property: 'og:image',

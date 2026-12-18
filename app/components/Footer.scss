@@ -58,6 +58,15 @@
     padding: 21px 24px;
   }
 
+  &__osm {
+    margin-top: 8px;
+    @include text(12px, center, $black-300, 400);
+  }
+
+  &__osm-link {
+    color: inherit;
+  }
+
   &__text-bold {
     @include text(16px, left, $black-300, 700);
     margin-bottom: 23px;

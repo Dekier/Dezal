@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/rolety/dezal-poznan-roleta-rzymska-12.webp"
       image-alt="Rolety rzymskie – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=rolety-rzymskie"
       title="Przykładowe realizacje"
       description="Zobacz rolety rzymskie w gotowych aranżacjach wnętrz."
       image-alt-prefix="Rolety rzymskie"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz rolety rzymskie', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać rolety rzymskie do Twoich okien i wnętrza."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać rolety rzymskie do Twoich okien i wnętrza."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="rolety rzymskie" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -50,7 +52,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety rzymskie) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o rolety rzymskie');
 
 const faqData = ref([
   {
@@ -84,9 +86,26 @@ const faqData = ref([
 // ----------------------------------------
 
 const bottomImages = ref([
-  { id: 1, url: '/images/rolety/dezal-poznan-roleta-rzymska-1.webp' },
-  { id: 2, url: '/images/rolety/dezal-poznan-roleta-rzymska-2.webp' },
-  { id: 3, url: '/images/rolety/dezal-poznan-roleta-rzymska-4.webp' },
+  {
+    id: 1,
+    url: '/images/rolety/dezal-poznan-roleta-rzymska-1.webp',
+    alt: 'Rolety rzymskie w jadalni',
+  },
+  {
+    id: 2,
+    url: '/images/rolety/dezal-poznan-roleta-rzymska-2.webp',
+    alt: 'Rolety rzymskie w sypialni',
+  },
+  {
+    id: 3,
+    url: '/images/rolety/dezal-poznan-roleta-rzymska-5.webp',
+    alt: 'Rolety rzymskie w biurze',
+  },
+  {
+    id: 4,
+    url: '/images/rolety/dezal-poznan-roleta-rzymska-10.webp',
+    alt: 'Rolety rzymskie w kuchni',
+  },
 ]);
 
 const offerData = ref({
@@ -114,9 +133,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // Skrócony do 149 znaków. Podkreśla zalety (pranie, materiały dekoracyjne) i darmowy pomiar.
+      // 135 znaków. Podkreśla zalety (pranie, materiały dekoracyjne) i konsultację w salonie.
       content:
-        'Eleganckie rolety rzymskie na wymiar w Poznaniu. Ogromny wybór tkanin, możliwość prania materiału. Zamów darmowy pomiar i profesjonalny montaż!',
+        'Eleganckie rolety rzymskie na wymiar w Poznaniu. Ogromny wybór tkanin, możliwość prania materiału. Zapraszamy na konsultację do salonu!',
     },
     {
       property: 'og:title',
@@ -125,7 +144,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Eleganckie rolety rzymskie na wymiar w Poznaniu. Ogromny wybór tkanin, możliwość prania materiału. Zamów darmowy pomiar i profesjonalny montaż!',
+        'Eleganckie rolety rzymskie na wymiar w Poznaniu. Ogromny wybór tkanin, możliwość prania materiału. Zapraszamy na konsultację do salonu!',
     },
     {
       property: 'og:image',

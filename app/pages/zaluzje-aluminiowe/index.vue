@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-3.webp"
       image-alt="Żaluzje aluminiowe – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=zaluzje-aluminiowe"
       title="Przykładowe realizacje"
       description="Zobacz żaluzje aluminiowe w gotowych realizacjach."
       image-alt-prefix="Żaluzje aluminiowe"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz żaluzje aluminiowe', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać żaluzje aluminiowe do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać żaluzje aluminiowe do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="żaluzje aluminiowe" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -50,7 +52,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Żaluzje aluminiowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o żaluzje aluminiowe');
 
 const faqData = ref([
   {
@@ -85,10 +87,26 @@ const faqData = ref([
 
 // Obrazki na dole strony
 const bottomImages = ref([
-  { id: 1, url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-1.webp' },
-  { id: 2, url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-2.webp' },
-  { id: 3, url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-4.webp' },
-  { id: 3, url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-7.webp' },
+  {
+    id: 1,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-1.webp',
+    alt: 'Żaluzje aluminiowe w pokoju młodzieżowym',
+  },
+  {
+    id: 2,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-2.webp',
+    alt: 'Żółte żaluzje aluminiowe w sypialni',
+  },
+  {
+    id: 3,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-4.webp',
+    alt: 'Żaluzje aluminiowe w salonie',
+  },
+  {
+    id: 3,
+    url: '/images/zaluzje/dezal-poznan-zaluzja-aluminiowa-7.webp',
+    alt: 'Żaluzje aluminiowe w sypialni',
+  },
 ]);
 
 // Dane do boksów "Zobacz również"
@@ -117,9 +135,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // Skrócony do 149 znaków. Wyróżnia główne zalety aluminium i darmowy pomiar.
+      // 144 znaków. Wyróżnia główne zalety aluminium i konsultację w salonie.
       content:
-        'Nowoczesne żaluzje aluminiowe na wymiar w Poznaniu. Idealne do kuchni, łazienki i biura. Odporne na wilgoć! Zamów darmowy pomiar i fachowy montaż.',
+        'Nowoczesne żaluzje aluminiowe na wymiar w Poznaniu. Idealne do kuchni, łazienki i biura. Odporne na wilgoć! Zapraszamy na konsultację do salonu.',
     },
     {
       property: 'og:title',
@@ -128,7 +146,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nowoczesne żaluzje aluminiowe na wymiar w Poznaniu. Idealne do kuchni, łazienki i biura. Odporne na wilgoć! Zamów darmowy pomiar i fachowy montaż.',
+        'Nowoczesne żaluzje aluminiowe na wymiar w Poznaniu. Idealne do kuchni, łazienki i biura. Odporne na wilgoć! Zapraszamy na konsultację do salonu.',
     },
     {
       property: 'og:image',

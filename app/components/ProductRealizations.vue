@@ -6,27 +6,43 @@
     </div>
     <div
       class="ProductRealizations__grid"
-      :class="{ 'ProductRealizations__grid--four': images.length === 4 }"
+      :class="{ 'ProductRealizations__grid--four': images.length <= 4 }"
     >
       <button
         v-for="(imageData, index) in images"
         :key="`${imageData.url}-${index}`"
         type="button"
         class="ProductRealizations__item"
-        :aria-label="`Otwórz zdjęcie realizacji ${index + 1}`"
+        :aria-label="`Powiększ zdjęcie: ${galleryImages[index].alt}`"
         @click="showGallery(index)"
       >
         <img
           :src="imageData.url"
-          :alt="imageData.alt || `${imageAltPrefix} – realizacja ${index + 1}`"
+          :alt="galleryImages[index].alt"
           class="ProductRealizations__image"
           width="1300"
           height="975"
           loading="lazy"
         />
-        <span class="ProductRealizations__action">Zobacz zdjęcie</span>
+        <span class="ProductRealizations__action">
+          <span class="ProductRealizations__action-caption">
+            {{ galleryImages[index].alt }}
+          </span>
+          <span class="ProductRealizations__action-zoom">Powiększ</span>
+        </span>
       </button>
     </div>
+    <NuxtLink :to="moreLink" class="ProductRealizations__more">
+      Zobacz więcej realizacji
+      <span class="ProductRealizations__more-arrow-box">
+        <img
+          src="/icons/arrow.svg"
+          alt=""
+          aria-hidden="true"
+          class="ProductRealizations__more-arrow-icon"
+        />
+      </span>
+    </NuxtLink>
     <Gallery
       v-if="activeGallery"
       :index="activeImageIndex"
@@ -47,6 +63,7 @@ const props = defineProps<{
   description: string;
   imageAltPrefix: string;
   images: { id?: number | string; url: string; alt?: string }[];
+  moreLink: string;
 }>();
 
 const galleryImages = computed(() =>

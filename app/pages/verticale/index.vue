@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/verticale/dezal-poznan-roleta-verticale-1.webp"
       image-alt="Verticale – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=verticale"
       title="Przykładowe realizacje"
       description="Zobacz verticale zamontowane w różnych wnętrzach."
       image-alt-prefix="Verticale"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz verticale', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać verticale do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać verticale do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="verticale" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -50,7 +52,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Verticale / Żaluzje pionowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o verticale');
 
 const faqData = ref([
   {
@@ -85,8 +87,16 @@ const faqData = ref([
 
 // Zdjęcia do dolnej galerii
 const bottomImages = ref([
-  { id: 1, url: '/images/verticale/dezal-poznan-roleta-verticale-1.webp' },
-  { id: 2, url: '/images/verticale/dezal-poznan-roleta-verticale-2.webp' },
+  {
+    id: 1,
+    url: '/images/verticale/dezal-poznan-roleta-verticale-1.webp',
+    alt: 'Verticale w gabinecie',
+  },
+  {
+    id: 2,
+    url: '/images/verticale/dezal-poznan-roleta-verticale-2.webp',
+    alt: 'Verticale w biurze',
+  },
 ]);
 
 // Dane do komponentu Offer
@@ -115,9 +125,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // Skrócony do 145 znaków. Trafia w punkt: słowa kluczowe, przeznaczenie (biura/duże okna) i darmowy pomiar.
+      // 134 znaków. Trafia w punkt: słowa kluczowe, przeznaczenie (biura/duże okna) i konsultację w salonie.
       content:
-        'Żaluzje pionowe (verticale) na wymiar w Poznaniu. Idealne do biur i domów z dużymi oknami. Zapewniamy darmowy pomiar i profesjonalny montaż!',
+        'Żaluzje pionowe (verticale) na wymiar w Poznaniu. Idealne do biur i domów z dużymi oknami. Doradztwo w salonie i profesjonalny montaż!',
     },
     {
       property: 'og:title',
@@ -126,7 +136,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Żaluzje pionowe (verticale) na wymiar w Poznaniu. Idealne do biur i domów z dużymi oknami. Zapewniamy darmowy pomiar i profesjonalny montaż!',
+        'Żaluzje pionowe (verticale) na wymiar w Poznaniu. Idealne do biur i domów z dużymi oknami. Doradztwo w salonie i profesjonalny montaż!',
     },
     {
       property: 'og:image',

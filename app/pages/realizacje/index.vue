@@ -14,19 +14,78 @@
     </div>
 
     <div class="Realization__center-container">
-      <div class="Realization__filters-container">
-        <button
-          v-for="filter in filters"
-          :key="filter.value"
+      <div class="Realization__toolbar">
+        <details
+          v-for="group in groups"
+          :key="group.key"
+          ref="selects"
           :class="[
-            'Realization__filter',
-            { 'Realization__filter--active': currentFilter === filter.value },
+            'Realization__select',
+            { 'Realization__select--active': group.current },
           ]"
-          @click="setFilter(filter.value)"
         >
-          {{ filter.label }}
-        </button>
+          <summary class="Realization__select-button">
+            {{ group.name }}:
+            <strong class="Realization__select-value">
+              {{ group.currentLabel }}
+            </strong>
+            <svg
+              class="Realization__select-arrow"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul class="Realization__select-list">
+            <li v-for="option in group.options" :key="option.label">
+              <span
+                v-if="!option.count"
+                class="Realization__select-option Realization__select-option--empty"
+              >
+                {{ option.label }}
+                <span class="Realization__select-count">0</span>
+              </span>
+              <NuxtLink
+                v-else
+                :to="{ query: option.query }"
+                replace
+                :class="[
+                  'Realization__select-option',
+                  {
+                    'Realization__select-option--active':
+                      option.slug === group.current,
+                  },
+                ]"
+              >
+                {{ option.label }}
+                <span class="Realization__select-count">
+                  {{ option.count }}
+                </span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </details>
+
+        <p class="Realization__summary">
+          {{ filteredImages.length }} {{ realizationsWord }}
+          <NuxtLink
+            v-if="currentType || currentRoom"
+            :to="{ query: {} }"
+            replace
+            class="Realization__clear"
+          >
+            Wyczyść
+          </NuxtLink>
+        </p>
       </div>
+
+      <p v-if="!filteredImages.length" class="Realization__empty">
+        Nie mamy jeszcze zdjęć dla tych filtrów.
+        <NuxtLink :to="{ query: {} }" replace class="Realization__clear">
+          Pokaż wszystkie
+        </NuxtLink>
+      </p>
 
       <div class="Realization__projects">
         <div
@@ -38,10 +97,16 @@
           <img
             :src="imageData.url"
             class="Realization__project-image"
-            :alt="imageAlt(imageData)"
-            :title="imageAlt(imageData)"
+            :alt="imageData.caption"
+            :title="imageData.caption"
             @click="showBigGallery(index)"
           />
+          <span class="Realization__zoom" aria-hidden="true">
+            <span class="Realization__zoom-caption">
+              {{ imageData.caption }}
+            </span>
+            <span class="Realization__zoom-label">Powiększ</span>
+          </span>
         </div>
       </div>
     </div>
@@ -60,17 +125,49 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import Gallery from '~/components/Gallery.vue';
+import roomTags from '~/assets/content/realizations-rooms.json';
 
-const filters = [
-  { label: 'WSZYSTKO', value: 'ALL' },
-  { label: 'DZIEŃ-NOC', value: 'rolety-dzień-noc' },
-  { label: 'MATERIAŁOWE', value: 'rolety-materiałowe' },
-  { label: 'RZYMSKIE', value: 'żaluzje-rzymskie' },
-  { label: 'PLISY OKIENNE', value: 'PLISY' },
-  { label: 'ŻALUZJE DREWNIANE', value: 'zaluzje-drewniane' },
-  { label: 'ŻALUZJE ALUMINIOWE', value: 'zaluzje-aluminiowe' },
-  { label: 'VERTICALE', value: 'VERTICALE' },
-  { label: 'MOSKITIERY', value: 'MASKITIERY' },
+const products = [
+  {
+    label: 'Rolety dzień-noc',
+    value: 'rolety-dzień-noc',
+    type: 'rolety-dzien-noc',
+  },
+  {
+    label: 'Rolety materiałowe',
+    value: 'rolety-materiałowe',
+    type: 'rolety-materialowe',
+  },
+  {
+    label: 'Rolety rzymskie',
+    value: 'żaluzje-rzymskie',
+    type: 'rolety-rzymskie',
+  },
+  { label: 'Plisy', value: 'PLISY', type: 'plisy' },
+  {
+    label: 'Żaluzje drewniane',
+    value: 'zaluzje-drewniane',
+    type: 'zaluzje-drewniane',
+  },
+  {
+    label: 'Żaluzje aluminiowe',
+    value: 'zaluzje-aluminiowe',
+    type: 'zaluzje-aluminiowe',
+  },
+  { label: 'Verticale', value: 'VERTICALE', type: 'verticale' },
+  { label: 'Moskitiery', value: 'MASKITIERY', type: 'moskitiery' },
+];
+
+const rooms = [
+  { label: 'Salon', slug: 'salon', where: 'w salonie' },
+  { label: 'Kuchnia', slug: 'kuchnia', where: 'w kuchni' },
+  { label: 'Jadalnia', slug: 'jadalnia', where: 'w jadalni' },
+  { label: 'Sypialnia', slug: 'sypialnia', where: 'w sypialni' },
+  { label: 'Pokój dziecka', slug: 'pokoj-dziecka', where: 'w pokoju dziecka' },
+  { label: 'Łazienka', slug: 'lazienka', where: 'w łazience' },
+  { label: 'Biuro i gabinet', slug: 'biuro', where: 'w biurze' },
+  { label: 'Ogród zimowy', slug: 'ogrod-zimowy', where: 'w ogrodzie zimowym' },
+  { label: 'Poddasze', slug: 'poddasze', where: 'na poddaszu' },
 ];
 
 const layouts = {
@@ -107,13 +204,23 @@ const updateLayout = () => {
   }
 };
 
+const selects = ref<HTMLDetailsElement[]>([]);
+// <details> nie zamyka się sam po kliknięciu obok ani po wyborze opcji
+const closeSelects = (event?: Event) => {
+  selects.value.forEach((el) => {
+    if (!event || !el.contains(event.target as Node)) el.open = false;
+  });
+};
+
 onMounted(() => {
   updateLayout();
   window.addEventListener('resize', updateLayout);
+  document.addEventListener('click', closeSelects);
 });
 
 onUnmounted(() => {
   window.removeEventListener('resize', updateLayout);
+  document.removeEventListener('click', closeSelects);
 });
 
 const getGridStyle = (index: number) => {
@@ -124,7 +231,17 @@ const getGridStyle = (index: number) => {
   };
 };
 
-const currentFilter = ref('ALL');
+const route = useRoute();
+const currentType = computed(() =>
+  products.some((p) => p.type === route.query.type) ? route.query.type : null
+);
+const currentRoom = computed(() =>
+  rooms.some((r) => r.slug === route.query.room) ? route.query.room : null
+);
+watch(
+  () => route.fullPath,
+  () => closeSelects()
+);
 const activeGallery = ref(false);
 const activeImageIndex = ref(null);
 
@@ -137,10 +254,19 @@ const generateImages = (
 ) => {
   const result = [];
   // Pętla iteruje w dół, aby zdjęcia wyświetlały się od najwyższego numeru
+  const product = products.find((p) => p.value === category);
   for (let i = max; i >= min; i--) {
+    const url = urlTemplate.replace('{n}', i.toString());
+    const stem = url.split('dezal-poznan-')[1].replace('.webp', '');
+    const room = rooms.find((r) => r.slug === roomTags[stem]);
     result.push({
-      url: urlTemplate.replace('{n}', i.toString()),
-      category: category,
+      url,
+      category,
+      type: product.type,
+      room: room?.slug ?? null,
+      caption: room
+        ? `${product.label} ${room.where}`
+        : `${product.label} – realizacja DEŻAL`,
     });
   }
   return result;
@@ -198,15 +324,66 @@ const imagesData = ref([
   ),
 ]);
 
+const countFor = (type, room) =>
+  imagesData.value.filter(
+    (img) => (!type || img.type === type) && (!room || img.room === room)
+  ).length;
+
 const filteredImages = computed(() =>
-  currentFilter.value === 'ALL'
-    ? imagesData.value
-    : imagesData.value.filter((img) => img.category === currentFilter.value)
+  imagesData.value.filter(
+    (img) =>
+      (!currentType.value || img.type === currentType.value) &&
+      (!currentRoom.value || img.room === currentRoom.value)
+  )
 );
 
-const setFilter = (filter) => {
-  currentFilter.value = filter;
+const queryWith = (key, value) => {
+  const query = {
+    type: currentType.value,
+    room: currentRoom.value,
+    [key]: value,
+  };
+  return Object.fromEntries(Object.entries(query).filter(([, v]) => v));
 };
+
+const groups = computed(() => [
+  {
+    key: 'type',
+    name: 'Produkt',
+    current: currentType.value,
+    currentLabel:
+      products.find((p) => p.type === currentType.value)?.label ?? 'Wszystkie',
+    options: [{ label: 'Wszystkie', type: null }, ...products].map((p) => ({
+      label: p.label,
+      slug: p.type,
+      query: queryWith('type', p.type),
+      count: countFor(p.type, currentRoom.value),
+    })),
+  },
+  {
+    key: 'room',
+    name: 'Pomieszczenie',
+    current: currentRoom.value,
+    currentLabel:
+      rooms.find((r) => r.slug === currentRoom.value)?.label ?? 'Wszystkie',
+    options: [{ label: 'Wszystkie', slug: null }, ...rooms].map((r) => ({
+      label: r.label,
+      slug: r.slug,
+      query: queryWith('room', r.slug),
+      count: countFor(currentType.value, r.slug),
+    })),
+  },
+]);
+
+const realizationsWord = computed(() => {
+  const n = filteredImages.value.length;
+  if (n === 1) return 'realizacja';
+  const last = n % 10;
+  const lastTwo = n % 100;
+  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)
+    ? 'realizacje'
+    : 'realizacji';
+});
 
 const showBigGallery = (index) => {
   activeGallery.value = true;
@@ -226,10 +403,6 @@ const beforeImage = () => {
   activeImageIndex.value =
     (activeImageIndex.value - 1 + filteredImages.value.length) %
     filteredImages.value.length;
-};
-
-const imageAlt = (img) => {
-  return `deżal poznań ${img.category}`;
 };
 
 useHead({

@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/plisy/dezal-poznan-plisa-1.webp"
       image-alt="Plisy okienne – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=plisy"
       title="Przykładowe realizacje"
       description="Zobacz plisy okienne zamontowane w różnych wnętrzach."
       image-alt-prefix="Plisy okienne"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz plisy', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać plisy do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać plisy do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="plisy" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -49,7 +51,7 @@ const featuredArticles = computed(() => {
   return chosenArticleIndices.map((index) => articles[index]).filter(Boolean); // filter(Boolean) zabezpiecza Cię przed błędem, gdybyś wpisał indeks, który nie istnieje
 });
 // --- NOWE DANE DO FAQ ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o plisy');
 
 const faqData = ref([
   {
@@ -89,10 +91,26 @@ const faqData = ref([
 
 // Dane do dolnej galerii
 const bottomImages = ref([
-  { id: 1, url: '/images/plisy/dezal-poznan-plisa-28.webp' },
-  { id: 2, url: '/images/plisy/dezal-poznan-plisa-2.webp' },
-  { id: 3, url: '/images/plisy/dezal-poznan-plisa-3.webp' },
-  { id: 4, url: '/images/plisy/dezal-poznan-plisa-4.webp' },
+  {
+    id: 1,
+    url: '/images/plisy/dezal-poznan-plisa-28.webp',
+    alt: 'Plisy w salonie',
+  },
+  {
+    id: 2,
+    url: '/images/plisy/dezal-poznan-plisa-2.webp',
+    alt: 'Plisy w ogrodzie zimowym',
+  },
+  {
+    id: 3,
+    url: '/images/plisy/dezal-poznan-plisa-3.webp',
+    alt: 'Plisy w kuchni',
+  },
+  {
+    id: 4,
+    url: '/images/plisy/dezal-poznan-plisa-4.webp',
+    alt: 'Plisy na drzwiach balkonowych w kuchni',
+  },
 ]);
 
 // Dane do boxów "Zobacz również"
@@ -121,7 +139,7 @@ useHead({
     {
       name: 'description',
       content:
-        'Nowoczesne plisy okienne na wymiar w Poznaniu. Idealne do okien dachowych, uchylnych i przesuwnych. Zamów darmowy pomiar i wycenę u Ciebie w domu!',
+        'Nowoczesne plisy okienne na wymiar w Poznaniu. Idealne do okien dachowych, uchylnych i przesuwnych. Zapraszamy na konsultację do naszego salonu!',
     },
     {
       property: 'og:title',
@@ -130,7 +148,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nowoczesne plisy okienne na wymiar w Poznaniu. Idealne do okien dachowych, uchylnych i przesuwnych. Zamów darmowy pomiar i wycenę u Ciebie w domu!',
+        'Nowoczesne plisy okienne na wymiar w Poznaniu. Idealne do okien dachowych, uchylnych i przesuwnych. Zapraszamy na konsultację do naszego salonu!',
     },
     {
       property: 'og:image',

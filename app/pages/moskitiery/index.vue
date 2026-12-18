@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/moskitiery/dezal-poznan-moskitiera-2.webp"
       image-alt="Moskitiery – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=moskitiery"
       title="Przykładowe realizacje"
       description="Zobacz moskitiery zamontowane w różnych oknach."
       image-alt-prefix="Moskitiery"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz moskitiery', 'do swoich okien']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy dobrać moskitiery do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać moskitiery do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="moskitiery" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -51,7 +53,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Moskitiery) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o moskitiery');
 
 const faqData = ref([
   {
@@ -91,9 +93,21 @@ const faqData = ref([
 // ------------------------------------
 
 const bottomImages = ref([
-  { id: 1, url: '/images/moskitiery/dezal-poznan-moskitiera-2.webp' },
-  { id: 2, url: '/images/moskitiery/dezal-poznan-moskitiera-3.webp' },
-  { id: 3, url: '/images/moskitiery/dezal-poznan-moskitiera-1.webp' },
+  {
+    id: 1,
+    url: '/images/moskitiery/dezal-poznan-moskitiera-2.webp',
+    alt: 'Moskitiera ramkowa w domu jednorodzinnym',
+  },
+  {
+    id: 2,
+    url: '/images/moskitiery/dezal-poznan-moskitiera-3.webp',
+    alt: 'Moskitiera w oknie z widokiem na ogród',
+  },
+  {
+    id: 3,
+    url: '/images/moskitiery/dezal-poznan-moskitiera-1.webp',
+    alt: 'Moskitiera w domu – widok z zewnątrz',
+  },
 ]);
 
 const offerData = ref({

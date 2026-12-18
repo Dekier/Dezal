@@ -5,7 +5,7 @@
       :description="product.description"
       image-src="/images/rolety/dezal-poznan-roleta-materialowa-20.webp"
       image-alt="Rolety materiałowe – realizacja DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=rolety-materialowe"
       title="Przykładowe realizacje"
       description="Zobacz rolety materiałowe zamontowane w różnych wnętrzach."
       image-alt-prefix="Rolety materiałowe"
@@ -21,13 +22,14 @@
 
     <ProductContact
       :title-lines="['Dobierz rolety materiałowe', 'do swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy wybrać rolety materiałowe dopasowane do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy wybrać rolety materiałowe dopasowane do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
+    <ServiceArea product="rolety materiałowe" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -50,7 +52,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety materiałowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o rolety materiałowe');
 
 const faqData = ref([
   {
@@ -86,10 +88,26 @@ const faqData = ref([
 
 // Dane do galerii zdjęć
 const bottomImages = ref([
-  { id: 1, url: '/images/rolety/dezal-poznan-roleta-materialowa-1.webp' },
-  { id: 2, url: '/images/rolety/dezal-poznan-roleta-materialowa-2.webp' },
-  { id: 3, url: '/images/rolety/dezal-poznan-roleta-materialowa-3.webp' },
-  { id: 4, url: '/images/rolety/dezal-poznan-roleta-materialowa-4.webp' },
+  {
+    id: 1,
+    url: '/images/rolety/dezal-poznan-roleta-materialowa-1.webp',
+    alt: 'Roleta materiałowa w domowym biurze',
+  },
+  {
+    id: 2,
+    url: '/images/rolety/dezal-poznan-roleta-materialowa-2.webp',
+    alt: 'Rolety materiałowe w przedszkolu',
+  },
+  {
+    id: 3,
+    url: '/images/rolety/dezal-poznan-roleta-materialowa-3.webp',
+    alt: 'Rolety materiałowe w aneksie kuchennym',
+  },
+  {
+    id: 4,
+    url: '/images/rolety/dezal-poznan-roleta-materialowa-4.webp',
+    alt: 'Roleta materiałowa na poddaszu',
+  },
 ]);
 
 // Dane do boxów
@@ -118,9 +136,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // Skrócony i zoptymalizowany pod 148 znaków. Podkreśla zalety i zachęca do kontaktu.
+      // Skrócony i zoptymalizowany pod 136 znaków. Podkreśla zalety i zachęca do kontaktu.
       content:
-        'Klasyczne i zaciemniające rolety materiałowe na wymiar. Poznań i okolice. Ogromny wybór tkanin, darmowy pomiar u klienta oraz fachowy montaż.',
+        'Klasyczne i zaciemniające rolety materiałowe na wymiar. Poznań i okolice. Ogromny wybór tkanin, doradztwo w salonie oraz fachowy montaż.',
     },
     {
       property: 'og:title',
@@ -129,7 +147,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Klasyczne i zaciemniające rolety materiałowe na wymiar. Poznań i okolice. Ogromny wybór tkanin, darmowy pomiar u klienta oraz fachowy montaż.',
+        'Klasyczne i zaciemniające rolety materiałowe na wymiar. Poznań i okolice. Ogromny wybór tkanin, doradztwo w salonie oraz fachowy montaż.',
     },
     {
       property: 'og:image',

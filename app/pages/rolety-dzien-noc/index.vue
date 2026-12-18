@@ -5,7 +5,7 @@
       :description="pageDescription"
       image-src="/images/offer/dezal-poznan-roleta-dzien-noc-2.webp"
       image-alt="Rolety dzień-noc na oknie balkonowym w realizacji DEŻAL"
-      primary-label="Umów bezpłatny pomiar"
+      primary-label="Umów konsultację"
       primary-link="/kontakt"
       secondary-label="Zobacz realizacje"
       realizations-id="realizacje"
@@ -13,6 +13,7 @@
 
     <ProductRealizations
       section-id="realizacje"
+      more-link="/realizacje?type=rolety-dzien-noc"
       title="Przykładowe realizacje"
       description="Zobacz rolety dzień-noc zamontowane w różnych wnętrzach."
       image-alt-prefix="Rolety dzień-noc"
@@ -21,7 +22,7 @@
 
     <ProductContact
       :title-lines="['Dobierz rolety do', 'swojego wnętrza']"
-      description="Umów bezpłatny pomiar w Poznaniu i okolicach. Pomożemy wybrać tkaninę i sposób montażu dopasowany do Twoich okien."
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy wybrać tkaninę i sposób montażu dopasowany do Twoich okien."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
@@ -29,12 +30,12 @@
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
 
+    <ServiceArea product="rolety dzień-noc" />
     <ProductRelated title="Zobacz również" :items="relatedOffers" />
   </main>
 </template>
 
 <script setup lang="ts">
-
 import offerPage from '~/assets/content/offers.json';
 import offers from '~/assets/content/offers-landing.json';
 import articles from '~/assets/content/articles.json';
@@ -47,7 +48,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety dzień noc) ---
-const faqTitle = ref('Najczęściej zadawane pytania (FAQ)');
+const faqTitle = ref('Najczęściej zadawane pytania o rolety dzień-noc');
 
 const faqData = ref([
   {
@@ -97,22 +98,22 @@ const bottomImages = [
   {
     id: 1,
     url: '/images/rolety/dezal-poznan-roleta-dzien-noc-1.webp',
-    alt: 'Roleta dzień-noc – realizacja 1',
+    alt: 'Rolety dzień-noc w pokoju dziecka',
   },
   {
     id: 2,
     url: '/images/rolety/dezal-poznan-roleta-dzien-noc-7.webp',
-    alt: 'Roleta dzień-noc – realizacja 2',
+    alt: 'Różowe rolety dzień-noc w pokoju dziecka',
   },
   {
     id: 3,
     url: '/images/rolety/dezal-poznan-roleta-dzien-noc-3.webp',
-    alt: 'Roleta dzień-noc – realizacja 3',
+    alt: 'Rolety dzień-noc w jadalni z wykuszem',
   },
   {
     id: 4,
     url: '/images/rolety/dezal-poznan-roleta-dzien-noc-4.webp',
-    alt: 'Roleta dzień-noc – realizacja 4',
+    alt: 'Rolety dzień-noc w salonie',
   },
 ];
 
@@ -126,9 +127,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // 151 znaków. Konkretne zalety, lokalizacja i informacja o darmowym pomiarze.
+      // 143 znaków. Konkretne zalety, lokalizacja i informacja o konsultacji w salonie.
       content:
-        'Nowoczesne rolety dzień noc na wymiar w Poznaniu i okolicach. Płynna regulacja światła, darmowy pomiar u klienta i profesjonalny montaż. Zapraszamy.',
+        'Nowoczesne rolety dzień noc na wymiar w Poznaniu i okolicach. Płynna regulacja światła, doradztwo w salonie i profesjonalny montaż. Zapraszamy.',
     },
     {
       property: 'og:title',
@@ -137,7 +138,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Nowoczesne rolety dzień noc na wymiar w Poznaniu i okolicach. Płynna regulacja światła, darmowy pomiar u klienta i profesjonalny montaż. Zapraszamy.',
+        'Nowoczesne rolety dzień noc na wymiar w Poznaniu i okolicach. Płynna regulacja światła, doradztwo w salonie i profesjonalny montaż. Zapraszamy.',
     },
     {
       property: 'og:image',

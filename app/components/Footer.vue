@@ -253,6 +253,17 @@
       Copyright &copy; 2026 DEŻAL rolety wewnętrzne. plisy okienne, żaluzje
       drewniane, żaluzje aluminiowe, moskitiery Poznań | Wszelkie prawa
       zastrzeżone
+      <span class="Footer__osm">
+        Dane mapy:
+        <a
+          class="Footer__osm-link"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          >© współtwórcy OpenStreetMap</a
+        >
+        (ODbL)
+      </span>
     </div>
   </footer>
 </template>

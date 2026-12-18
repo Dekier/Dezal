@@ -85,19 +85,16 @@
     @include for-tablet {
       height: 340px;
     }
-
-    &:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
   }
 
+  // 2 i 3 zdjęcia mają te same rozmiary co 4, tylko bez ostatnich boksów
   &__grid--four {
     .ProductRealizations__item {
       @include for-tablet {
         grid-column: span 5;
 
         &:first-child,
-        &:last-child {
+        &:nth-child(4) {
           grid-column: span 7;
         }
       }
@@ -120,5 +117,69 @@
     border-radius: 6px;
     background-color: $color-white;
     @include text(14px, left, $black-400, $weight-bold);
+  }
+
+  &__action-zoom {
+    display: none;
+  }
+
+  &__item:hover &__action-caption,
+  &__item:focus-visible &__action-caption {
+    display: none;
+  }
+
+  &__item:hover &__action-zoom,
+  &__item:focus-visible &__action-zoom {
+    display: inline;
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    height: 56px;
+    margin: 24px 0 0 auto;
+    text-decoration: none;
+    @include text(16px, left, $black-400, 500);
+
+    @include for-tablet-portrait-up {
+      @include text(20px, left, $black-400, 500);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $black-400;
+      outline-offset: 4px;
+    }
+  }
+
+  &__more-arrow-box {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    margin-left: 36px;
+    border: 2px solid $yellow-500;
+    border-radius: 6px;
+
+    @include for-phone-only {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__more-arrow-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 48px;
+    transform: translateY(-50%);
+    transition: transform 400ms;
+
+    @include for-phone-only {
+      width: 32px;
+    }
+  }
+
+  &__more:hover &__more-arrow-icon {
+    transform: translateY(-50%) translateX(7px);
   }
 }
