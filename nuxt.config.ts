@@ -154,6 +154,7 @@ export default defineNuxtConfig({
   schemaOrg: { reactive: true },
 
   sitemap: {
+    discoverImages: false,
     urls: articles.map((article) => ({
       loc: `/wiedza/${article.slug}`,
     })),
