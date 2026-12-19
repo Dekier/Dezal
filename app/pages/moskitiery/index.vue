@@ -13,7 +13,6 @@
 
     <ProductRealizations
       section-id="realizacje"
-      more-link="/realizacje?type=moskitiery"
       title="Przykładowe realizacje"
       description="Zobacz moskitiery zamontowane w różnych oknach."
       image-alt-prefix="Moskitiery"

@@ -32,7 +32,11 @@
         </span>
       </button>
     </div>
-    <NuxtLink :to="moreLink" class="ProductRealizations__more">
+    <NuxtLink
+      v-if="moreLink"
+      :to="moreLink"
+      class="ProductRealizations__more"
+    >
       Zobacz więcej realizacji
       <span class="ProductRealizations__more-arrow-box">
         <img
@@ -63,7 +67,7 @@ const props = defineProps<{
   description: string;
   imageAltPrefix: string;
   images: { id?: number | string; url: string; alt?: string }[];
-  moreLink: string;
+  moreLink?: string;
 }>();
 
 const galleryImages = computed(() =>

@@ -153,7 +153,7 @@
                 <span class="PriceCalculator__line-text">
                   <span class="PriceCalculator__line-label">Montaż</span>
                   <span class="PriceCalculator__line-note">
-                    Za&nbsp;jedną sztukę, wykonuje nasz monter
+                    Za&nbsp;jedną sztukę
                   </span>
                 </span>
                 <span class="PriceCalculator__line-price">
