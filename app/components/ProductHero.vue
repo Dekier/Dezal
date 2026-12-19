@@ -58,17 +58,22 @@
           </button>
         </div>
       </div>
-      <div class="ProductHero__image-wrap">
-        <img
-          :src="imageSrc"
-          :alt="imageAlt"
-          class="ProductHero__image"
-          width="1300"
-          height="975"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+      <figure class="ProductHero__figure">
+        <div class="ProductHero__image-wrap">
+          <img
+            :src="imageSrc"
+            :alt="imageAlt"
+            class="ProductHero__image"
+            width="1300"
+            height="975"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="ProductHero__caption">
+          Zdjęcie z&nbsp;naszej realizacji
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>

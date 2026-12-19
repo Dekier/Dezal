@@ -20,6 +20,13 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="verticale"
+      title="Od czego zależy cena verticali?"
+      description="Każdy vertical robimy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;system."
+      whole-window
+    />
+
     <ProductContact
       :title-lines="['Dobierz verticale', 'do swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać verticale do Twoich okien."
@@ -52,7 +59,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Verticale / Żaluzje pionowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania o verticale');
+const faqTitle = ref('Najczęściej zadawane pytania\no verticale');
 
 const faqData = ref([
   {

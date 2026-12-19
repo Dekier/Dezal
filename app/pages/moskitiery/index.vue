@@ -20,6 +20,12 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="moskitiery"
+      title="Od czego zależy cena moskitier?"
+      description="Każdą moskitierę robimy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz kolor ramy i&nbsp;rodzaj siatki."
+    />
+
     <ProductContact
       :title-lines="['Dobierz moskitiery', 'do swoich okien']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać moskitiery do Twoich okien."
@@ -53,7 +59,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Moskitiery) ---
-const faqTitle = ref('Najczęściej zadawane pytania o moskitiery');
+const faqTitle = ref('Najczęściej zadawane pytania\no moskitiery');
 
 const faqData = ref([
   {

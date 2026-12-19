@@ -20,6 +20,12 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="plisy"
+      title="Od czego zależy cena plis?"
+      description="Każdą plisę szyjemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;system."
+    />
+
     <ProductContact
       :title-lines="['Dobierz plisy', 'do swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać plisy do Twoich okien."
@@ -51,7 +57,7 @@ const featuredArticles = computed(() => {
   return chosenArticleIndices.map((index) => articles[index]).filter(Boolean); // filter(Boolean) zabezpiecza Cię przed błędem, gdybyś wpisał indeks, który nie istnieje
 });
 // --- NOWE DANE DO FAQ ---
-const faqTitle = ref('Najczęściej zadawane pytania o plisy');
+const faqTitle = ref('Najczęściej zadawane pytania\no plisy');
 
 const faqData = ref([
   {

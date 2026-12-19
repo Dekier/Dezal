@@ -20,6 +20,12 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="rolety-materialowe"
+      title="Od czego zależy cena rolet materiałowych?"
+      description="Każdą roletę szyjemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;system."
+    />
+
     <ProductContact
       :title-lines="['Dobierz rolety materiałowe', 'do swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy wybrać rolety materiałowe dopasowane do Twoich okien."
@@ -52,7 +58,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety materiałowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania o rolety materiałowe');
+const faqTitle = ref('Najczęściej zadawane pytania\no rolety materiałowe');
 
 const faqData = ref([
   {

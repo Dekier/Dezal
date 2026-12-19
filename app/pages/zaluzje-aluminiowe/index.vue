@@ -20,6 +20,12 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="zaluzje-aluminiowe"
+      title="Od czego zależy cena żaluzji aluminiowych?"
+      description="Każdą żaluzję robimy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz kolor lameli i&nbsp;system."
+    />
+
     <ProductContact
       :title-lines="['Dobierz żaluzje aluminiowe', 'do swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać żaluzje aluminiowe do Twoich okien."
@@ -52,7 +58,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Żaluzje aluminiowe) ---
-const faqTitle = ref('Najczęściej zadawane pytania o żaluzje aluminiowe');
+const faqTitle = ref('Najczęściej zadawane pytania\no żaluzje aluminiowe');
 
 const faqData = ref([
   {

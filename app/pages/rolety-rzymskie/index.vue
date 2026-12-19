@@ -20,6 +20,13 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="rolety-rzymskie"
+      whole-window
+      title="Od czego zależy cena rolet rzymskich?"
+      description="Każdą roletę rzymską szyjemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;mechanizm."
+    />
+
     <ProductContact
       :title-lines="['Dobierz rolety rzymskie', 'do swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać rolety rzymskie do Twoich okien i wnętrza."
@@ -52,7 +59,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety rzymskie) ---
-const faqTitle = ref('Najczęściej zadawane pytania o rolety rzymskie');
+const faqTitle = ref('Najczęściej zadawane pytania\no rolety rzymskie');
 
 const faqData = ref([
   {

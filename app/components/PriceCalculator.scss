@@ -1,0 +1,460 @@
+@use '@/assets/stylesheets/main-variables' as *;
+@use '@/assets/stylesheets/mixins' as *;
+
+.PriceCalculator {
+  &__main-container {
+    padding: 60px 16px;
+
+    @include for-tablet {
+      padding: 110px 16px 60px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1408px;
+    margin: 0 auto;
+
+    @include for-tablet-landscape-up {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 96px;
+    }
+  }
+
+  &__content,
+  &__card {
+    @include for-tablet-landscape-up {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  &__title {
+    @include text(clamp(32px, 4vw, 56px), left, $black-400, 700);
+    line-height: 1.08;
+    margin: 0 0 20px;
+  }
+
+  &__description {
+    @include text(17px, left, $black-300, $weight-medium);
+    line-height: 1.4;
+    margin: 0;
+
+    @include for-tablet {
+      @include text(20px, left, $black-300, $weight-medium);
+    }
+  }
+
+  &__factors {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__factor {
+    padding: 24px 0;
+    border-bottom: 1px solid $yellow-600;
+  }
+
+  &__factor-title {
+    @include text(18px, left, $black-400, $weight-bold);
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+
+  &__factor-text {
+    @include text(16px, left, $black-300, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 20px;
+    border: 1px solid $color-border;
+    border-radius: 16px;
+    background-color: $color-white;
+    box-shadow: 0 12px 40px rgba($black-999, 0.06);
+
+    @include for-tablet {
+      padding: 40px;
+      border-radius: 24px;
+    }
+  }
+
+  &__card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__card-title {
+    @include text(24px, left, $black-400, 700);
+    line-height: 1.2;
+    margin: 0;
+
+    @include for-tablet {
+      font-size: 28px;
+    }
+  }
+
+  &__card-subtitle {
+    @include text(16px, left, $black-300, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__step-title {
+    @include text(18px, left, $black-400, $weight-bold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__step-title--legend {
+    margin-bottom: 14px;
+  }
+
+  &__step-number {
+    @include text(14px, center, $black-400, 700);
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: $color-yellow;
+  }
+
+  &__variants {
+    display: grid;
+    gap: 12px;
+
+    @include for-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include for-tablet-landscape-up {
+      grid-template-columns: 1fr;
+    }
+
+    @include for-desktop-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__variants--three {
+    @include for-tablet {
+      grid-template-columns: 1fr;
+    }
+
+    @include for-desktop-up {
+      grid-template-columns: 1fr;
+    }
+
+    @include for-big-desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid $grey-400;
+    border-radius: 12px;
+    background-color: $color-white;
+    cursor: pointer;
+    transition:
+      border-color 200ms,
+      background-color 200ms,
+      box-shadow 200ms;
+
+    &:hover {
+      border-color: $yellow-600;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid $black-400;
+      outline-offset: 2px;
+    }
+  }
+
+  &__choice--active {
+    border-color: $yellow-600;
+    background-color: $yellow-100;
+    box-shadow: inset 0 0 0 1px $yellow-600;
+  }
+
+  &__radio,
+  &__checkbox {
+    position: relative;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 1.5px solid $black-100;
+    background-color: $color-white;
+    appearance: none;
+    cursor: pointer;
+    transition:
+      border-color 200ms,
+      background-color 200ms;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:checked {
+      border: 2px solid $black-400;
+      background-color: $color-yellow;
+    }
+  }
+
+  &__radio {
+    border-radius: 50%;
+
+    &:checked::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $black-400;
+    }
+  }
+
+  &__checkbox {
+    border-radius: 5px;
+
+    &:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border: solid $black-400;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  &__choice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__choice-label {
+    @include text(16px, left, $black-400, $weight-bold);
+    line-height: 1.4;
+  }
+
+  &__fields {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+
+    @include for-tablet {
+      gap: 16px;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__label {
+    @include text(14px, left, $black-400, $weight-bold);
+  }
+
+  &__input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 16px;
+    border: 1.5px solid $grey-400;
+    border-radius: 8px;
+    background-color: $color-white;
+    transition: border-color 200ms;
+
+    &:focus-within {
+      border-color: $yellow-600;
+    }
+  }
+
+  &__input {
+    @include text(18px, left, $black-400, $weight-medium);
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+  }
+
+  &__unit {
+    @include text(16px, left, $black-200, $weight-medium);
+  }
+
+  &__times {
+    @include text(20px, center, $black-200, $weight-medium);
+    line-height: 56px;
+  }
+
+  &__hint {
+    @include text(14px, left, $black-200, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 18px;
+    border-radius: 16px;
+    background-color: $yellow-100;
+
+    @include for-tablet {
+      padding: 24px;
+    }
+  }
+
+  &__line {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__line-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__line-label {
+    @include text(16px, left, $black-400, $weight-bold);
+    line-height: 1.4;
+  }
+
+  &__line-note {
+    @include text(14px, left, $black-300, $weight-medium);
+    line-height: 1.45;
+  }
+
+  &__line-price {
+    @include text(18px, right, $black-400, $weight-bold);
+    flex: 0 0 auto;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: 1px solid $yellow-600;
+
+    @include for-tablet {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  }
+
+  &__total-label {
+    @include text(18px, left, $black-400, $weight-bold);
+    line-height: 1.4;
+  }
+
+  &__total-price {
+    @include text(20px, left, $black-400, $weight-bold);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  &__total-amount {
+    @include text(48px, left, $black-400, 700);
+    line-height: 1;
+
+    @include for-tablet {
+      font-size: 56px;
+    }
+  }
+
+  &__custom-title {
+    @include text(22px, left, $black-400, 700);
+    line-height: 1.25;
+    margin: 0;
+
+    @include for-tablet {
+      font-size: 24px;
+    }
+  }
+
+  &__disclaimer {
+    @include text(14px, left, $black-300, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__phone {
+    @include text(16px, left, $black-400, $weight-bold);
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 6px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: $yellow-500;
+    text-decoration: none;
+  }
+
+  &__phone-icon {
+    width: 32px;
+    height: auto;
+  }
+}

@@ -1,0 +1,127 @@
+@use '@/assets/stylesheets/main-variables' as *;
+@use '@/assets/stylesheets/mixins' as *;
+
+.WoodBambooInfo {
+  &__main-container {
+    margin-bottom: 60px;
+    padding: 56px 16px;
+    background-color: $yellow-cos;
+
+    @include for-tablet {
+      padding: 110px 16px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 1408px;
+    margin: 0 auto;
+
+    @include for-tablet {
+      gap: 48px;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+
+    @include for-tablet {
+      gap: 20px;
+    }
+  }
+
+  &__label {
+    @include text(14px, left, $black-200, $weight-bold);
+    margin: 0;
+  }
+
+  &__title {
+    @include text(clamp(28px, 4vw, 56px), left, $black-400, 700);
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  &__intro {
+    @include text(17px, left, $black-300, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+
+    @include for-tablet {
+      font-size: 20px;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include for-desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 20px;
+    border: 1px solid $color-border;
+    border-radius: 16px;
+    background-color: $color-white;
+
+    @include for-tablet {
+      padding: 32px;
+      border-radius: 24px;
+    }
+  }
+
+  &__tag {
+    @include text(13px, left, $black-200, $weight-bold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::before {
+      content: '';
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: $yellow-600;
+    }
+  }
+
+  &__card-title {
+    @include text(20px, left, $black-400, $weight-bold);
+    line-height: 1.3;
+    margin: 0;
+
+    @include for-tablet {
+      font-size: 22px;
+    }
+  }
+
+  &__card-text {
+    @include text(16px, left, $black-300, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__foot {
+    @include text(14px, left, $black-200, $weight-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+}

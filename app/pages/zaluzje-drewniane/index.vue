@@ -1,7 +1,7 @@
 <template>
   <main class="Page__main-container">
     <ProductHero
-      :title-lines="['Żaluzje', 'drewniane']"
+      :title-lines="['Żaluzje drewniane', 'i\u00a0bambusowe']"
       :description="product.description"
       image-src="/images/zaluzje/dezal-poznan-zaluzja-drewniana-1.webp"
       image-alt="Żaluzje drewniane – realizacja DEŻAL"
@@ -15,21 +15,29 @@
       section-id="realizacje"
       more-link="/realizacje?type=zaluzje-drewniane"
       title="Przykładowe realizacje"
-      description="Zobacz żaluzje drewniane w gotowych realizacjach."
+      description="Zobacz nasze realizacje żaluzji drewnianych i&nbsp;bambusowych."
       image-alt-prefix="Żaluzje drewniane"
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="zaluzje-drewniane"
+      title="Od czego zależy cena żaluzji drewnianych i&nbsp;bambusowych?"
+      description="Każdą żaluzję drewnianą i&nbsp;bambusową robimy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz rodzaj i&nbsp;kolor lameli."
+    />
+
+    <WoodBambooInfo />
+
     <ProductContact
-      :title-lines="['Dobierz żaluzje drewniane', 'do swojego wnętrza']"
-      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać żaluzje drewniane do Twoich okien i wnętrza."
+      :title-lines="['Dobierz żaluzje drewniane', 'lub bambusowe do wnętrza']"
+      description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy dobrać żaluzje drewniane lub bambusowe do&nbsp;Twoich okien i&nbsp;wnętrza."
       link-label="Skontaktuj się z nami"
       link-to="/kontakt"
     />
 
     <Questions :title="faqTitle" :faqList="faqData" />
     <LazyListOfArticles :articles="featuredArticles" />
-    <ServiceArea product="żaluzje drewniane" />
+    <ServiceArea product="żaluzje drewniane i&nbsp;bambusowe" />
     <ProductRelated
       :title="offerData.title"
       :items="offers.boxes"
@@ -52,7 +60,9 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Żaluzje drewniane) ---
-const faqTitle = ref('Najczęściej zadawane pytania o żaluzje drewniane');
+const faqTitle = ref(
+  'Najczęściej zadawane pytania\no żaluzje drewniane i\u00a0bambusowe'
+);
 
 const faqData = ref([
   {
@@ -135,9 +145,9 @@ useHead({
   meta: [
     {
       name: 'description',
-      // 148 znaków. Zawiera frazy: drewniane, bambusowe, na wymiar, Poznań, konsultacja w salonie i lamele 25/50mm.
+      // ~140 znaków; frazy: drewniane, bambusowe, na wymiar, Poznań, lamele 25/50/65 mm.
       content:
-        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, doradztwo w salonie oraz fachowy montaż. Sprawdź cennik!',
+        'Żaluzje drewniane i bambusowe na wymiar w Poznaniu. Lamele 25, 50 i 65 mm, doradztwo w salonie i montaż. Sprawdź cenę w kalkulatorze!',
     },
     {
       property: 'og:title',
@@ -146,7 +156,7 @@ useHead({
     {
       property: 'og:description',
       content:
-        'Eleganckie żaluzje drewniane i bambusowe na wymiar w Poznaniu. Oferujemy lamele 25 i 50 mm, doradztwo w salonie oraz fachowy montaż. Sprawdź cennik!',
+        'Żaluzje drewniane i bambusowe na wymiar w Poznaniu. Lamele 25, 50 i 65 mm, doradztwo w salonie i montaż. Sprawdź cenę w kalkulatorze!',
     },
     {
       property: 'og:image',
@@ -157,7 +167,7 @@ useHead({
     {
       property: 'og:image:alt',
       content:
-        'Montaż żaluzji drewnianych na wymiar w Poznaniu - realizacja DEŻAL',
+        'Montaż żaluzji drewnianych i bambusowych na wymiar w Poznaniu - realizacja DEŻAL',
     },
   ],
   // UWAGA: Dopasuj dokładnie do adresu URL tej konkretnej podstrony na serwerze!

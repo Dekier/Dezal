@@ -173,6 +173,16 @@
     }
   }
 
+  &__figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  &__caption {
+    @include text(14px, left, $black-200, $weight-medium);
+    margin-top: 10px;
+  }
+
   &__image-wrap {
     min-width: 0;
     aspect-ratio: 1.1;

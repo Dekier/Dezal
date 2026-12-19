@@ -21,6 +21,7 @@
   &__title {
     @include text(32px, left, $black-400, 500);
     margin: 0 0 32px 0;
+    white-space: pre-line;
 
     @include for-big-desktop-up {
       @include text(48px, left, $black-400, 500);

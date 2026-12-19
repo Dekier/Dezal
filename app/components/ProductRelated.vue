@@ -26,12 +26,14 @@
             <p class="ProductRelated__description">{{ box.description }}</p>
             <span class="ProductRelated__link">
               Czytaj więcej
-              <img
-                src="/icons/arrow.svg"
-                alt=""
-                aria-hidden="true"
-                class="ProductRelated__link-icon"
-              />
+              <span class="ProductRelated__link-arrow-box">
+                <img
+                  src="/icons/arrow.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="ProductRelated__link-icon"
+                />
+              </span>
             </span>
           </div>
         </NuxtLink>

@@ -20,6 +20,12 @@
       :images="bottomImages"
     />
 
+    <PriceCalculator
+      product="rolety-dzien-noc"
+      title="Od czego zależy cena rolet dzień-noc?"
+      description="Każdą roletę dzień-noc szyjemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;system."
+    />
+
     <ProductContact
       :title-lines="['Dobierz rolety do', 'swojego wnętrza']"
       description="Zapraszamy na konsultację do naszego salonu w Poznaniu. Pomożemy wybrać tkaninę i sposób montażu dopasowany do Twoich okien."
@@ -48,7 +54,7 @@ const featuredArticles = computed(() => {
 });
 
 // --- DANE DO FAQ (Rolety dzień noc) ---
-const faqTitle = ref('Najczęściej zadawane pytania o rolety dzień-noc');
+const faqTitle = ref('Najczęściej zadawane pytania\no rolety dzień-noc');
 
 const faqData = ref([
   {
