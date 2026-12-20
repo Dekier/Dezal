@@ -22,6 +22,7 @@
 - Mapy: dane z OpenStreetMap, w stylu mapy z /kontakt. Na mapie „gdzie montujemy” podpis OSM jest w stopce („Dane mapy: © współtwórcy OpenStreetMap (ODbL)”, z linkiem do openstreetmap.org/copyright), nie na mapie.
 - Mapa „gdzie montujemy”: po prawej mapa, po lewej tytuł i opis. Bez szarego tła i bez rzeki; Poznań tylko z żółtym obrysem. Nazwy miejscowości tylko na mapie (bez osobnej listy obok) – w kodzie jako `<text>` w SVG wstawionym w HTML, żeby były czytelne dla Google i AI.
 - Żaluzje drewniane to w ofercie żaluzje drewniane i bambusowe – na stronie /zaluzje-drewniane i w SEO (tytuły, opisy, FAQ, meta) piszemy „drewniane i bambusowe”. Informacje producenta o drewnie i bambusie (aklimatyzacja, wrażliwość ciemnych kolorów) podajemy własnymi słowami, nie kopią. Sekcja `WoodBambooInfo` (pod kalkulatorem na /zaluzje-drewniane): etykiety na kartach jako mały szary napis z żółtą kropką, bez „dziobków” i bez żółtych wypełnionych plakietek; pod sekcją odstęp 60 px.
+- W tekstach o produktach piszemy „produkujemy”, nie „szyjemy” (np. „Każdą roletę produkujemy na wymiar”).
 - Teksty: jednoliterowe spójniki i przyimki (i, w, z, o, a, u) łącz twardą spacją z następnym słowem, żeby nie zostawały na końcu linii.
 - SEO: wszystko, co dodajemy (nazwy miejscowości, podpisy, opisy), ma być zwykłym tekstem w HTML renderowanym na serwerze – widocznym dla Google i AI, nie tylko na obrazku czy po JS.
 - Ruch: GA4 od 14.10.2026 zaniża dane (zgoda na cookies) – SEO oceniaj z Google Search Console.

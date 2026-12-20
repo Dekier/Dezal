@@ -24,7 +24,7 @@
       product="rolety-rzymskie"
       whole-window
       title="Od czego zależy cena rolet rzymskich?"
-      description="Każdą roletę rzymską szyjemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;mechanizm."
+      description="Każdą roletę rzymską produkujemy na&nbsp;wymiar konkretnego okna, dlatego nie&nbsp;ma jednej ceny z&nbsp;cennika. Wpisz wymiar, a&nbsp;pokażemy, od&nbsp;jakiej kwoty zaczynamy. Dokładną cenę podamy, gdy wybierzesz tkaninę i&nbsp;mechanizm."
     />
 
     <ProductContact
